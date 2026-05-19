@@ -8,6 +8,8 @@ import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-d
 import FloatingContactButton from "../components/FloatingContactButton/FloatingContactButton";
 import Gallery from "../components/Gallery/Gallery";
 import Introduction from "../components/Introduction/Introduction";
+import PhotoWallBackground from "../components/PhotoWallBackground/PhotoWallBackground";
+import PhotoWallHighlights from "../components/PhotoWallBackground/PhotoWallHighlights";
 import ProfileCard from "../components/ProfilCard/ProfileCard";
 import ShotgunEvents from "../components/ShotgunEvents/ShotgunEvents";
 import SocialMediaMenu from "../components/SocialMediaMenu/SocialMediaMenu";
@@ -21,12 +23,8 @@ const Aftermovies = lazy(() => import("../components/Aftermovies/Aftermovies"));
 const EmailForm = lazy(() => import("../components/EmailForm/EmailForm"));
 const FullGallery = lazy(() => import("../components/Gallery/FullGallery"));
 const AdminLayout = lazy(() => import("../components/Admin/AdminLayout"));
-const EventsManagement = lazy(
-  () => import("../components/Admin/EventsManagement")
-);
-const GalleryManagement = lazy(
-  () => import("../components/Admin/GalleryManagement")
-);
+const EventsManagement = lazy(() => import("../components/Admin/EventsManagement"));
+const GalleryManagement = lazy(() => import("../components/Admin/GalleryManagement"));
 const LoginForm = lazy(() => import("../components/Admin/LoginForm"));
 const PrivateRoute = lazy(() => import("../components/Admin/PrivateRoute"));
 
@@ -105,8 +103,9 @@ const MainContent: React.FC = () => {
   }, [showPuzzle]);
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="container mx-auto px-4">
+    <div className="relative min-h-screen text-white">
+      <PhotoWallHighlights />
+      <div className="relative z-10 container mx-auto px-4">
         <header className="py-8 flex flex-col items-center">
           <AnimatedSVGLogo />
         </header>
@@ -148,11 +147,7 @@ const MainContent: React.FC = () => {
         <footer className="py-8 pb-24 text-center text-gray-400">
           <p>
             &copy; {new Date().getFullYear()} Merci Lille. Tous droits réservés. Développé par{" "}
-            <a
-              href="https://fouzi-dev.fr"
-              target="_blank"
-              className="font-bold"
-            >
+            <a href="https://fouzi-dev.fr" target="_blank" className="font-bold">
               fouzi-dev.fr
             </a>
             . <span onClick={togglePuzzle}>Terrorclown</span>
@@ -184,47 +179,52 @@ const MainContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <Router>
-        <Helmet>
-          <title>Merci Lille</title>
-          <meta
-            name="description"
-            content="Découvrez nos événements électro à Lille. Rejoignez-nous pour une expérience musicale unique !"
-          />
-        </Helmet>
-        <Suspense
-          fallback={
-            <div className="min-h-screen flex items-center justify-center bg-black text-white">
-              Chargement...
-            </div>
-          }
-        >
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <AnimationProvider>
-                  <MainContent />
-                </AnimationProvider>
-              }
-            />
-            <Route path="/gallerie" element={<FullGallery />} />
-            <Route path="/admin/login" element={<LoginForm />} />
-            <Route
-              path="/admin"
-              element={
-                <PrivateRoute>
-                  <AdminLayout />
-                </PrivateRoute>
+      <div className="relative min-h-screen overflow-x-hidden bg-black">
+        <PhotoWallBackground />
+        <div className="relative z-10 min-h-screen">
+          <Router>
+            <Helmet>
+              <title>Merci Lille</title>
+              <meta
+                name="description"
+                content="Découvrez nos événements électro à Lille. Rejoignez-nous pour une expérience musicale unique !"
+              />
+            </Helmet>
+            <Suspense
+              fallback={
+                <div className="min-h-screen flex items-center justify-center text-white">
+                  Chargement...
+                </div>
               }
             >
-              <Route index element={<Navigate to="events" replace />} />
-              <Route path="events" element={<EventsManagement />} />
-              <Route path="gallery" element={<GalleryManagement />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </Router>
+              <Routes>
+                <Route
+                  path="/"
+                  element={
+                    <AnimationProvider>
+                      <MainContent />
+                    </AnimationProvider>
+                  }
+                />
+                <Route path="/gallerie" element={<FullGallery />} />
+                <Route path="/admin/login" element={<LoginForm />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <PrivateRoute>
+                      <AdminLayout />
+                    </PrivateRoute>
+                  }
+                >
+                  <Route index element={<Navigate to="events" replace />} />
+                  <Route path="events" element={<EventsManagement />} />
+                  <Route path="gallery" element={<GalleryManagement />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </Router>
+        </div>
+      </div>
     </QueryClientProvider>
   );
 };

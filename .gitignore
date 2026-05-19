@@ -3,6 +3,11 @@
 
 # Production build
 /build
+/tmp
+
+# Local photo-wall source exports
+/src/media/photo-wall/
+/src/media/photo-wall-fun/
 
 # Miscellaneous
 .DS_Store
