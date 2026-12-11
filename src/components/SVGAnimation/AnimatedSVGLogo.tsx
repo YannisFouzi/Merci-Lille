@@ -66,7 +66,7 @@ const AnimatedSVGLogo: React.FC = () => {
   return (
     <svg
       ref={svgRef}
-      className="w-full max-w-lg" // Réduit la taille maximale et la marge en bas
+      className="w-[76%] md:w-full max-w-lg" // Plus petit sur mobile pour laisser la place aux photos
       viewBox="0 0 5000 4137"
       xmlns="http://www.w3.org/2000/svg"
     >

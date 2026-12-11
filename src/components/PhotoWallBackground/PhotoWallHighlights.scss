@@ -116,27 +116,46 @@
   }
 
   .photo-wall-highlights__card {
-    width: clamp(82px, 18vw, 118px);
-    opacity: 0.76;
+    width: clamp(72px, 23vw, 104px);
+    border-width: 3px;
+    overflow: visible;
+    opacity: 0.85;
   }
 
   .photo-wall-highlights__label {
-    font-size: clamp(0.58rem, 2vw, 0.78rem);
+    left: 50%;
+    bottom: 5px;
+    max-width: none;
+    padding: 0.3em 0.4em;
+    border-width: 1px;
+    font-size: clamp(0.55rem, 2.1vw, 0.75rem);
+    letter-spacing: 0.03em;
+    transform: translateX(-50%) rotate(-3deg);
   }
 
   .photo-wall-highlights__card--pat-b {
-    top: 18px;
-    left: 12px;
+    top: 6px;
+    left: 6px;
+  }
+
+  .photo-wall-highlights__card--hysta {
+    top: clamp(86px, 24vw, 112px);
+    left: 10px;
   }
 
   .photo-wall-highlights__card--nosferatu {
-    top: 18px;
-    right: 12px;
+    top: 4px;
+    right: 6px;
   }
 
-  .photo-wall-highlights__card--hysta,
-  .photo-wall-highlights__card--rebelion,
+  .photo-wall-highlights__card--rebelion {
+    top: clamp(82px, 23vw, 108px);
+    right: 10px;
+  }
+
   .photo-wall-highlights__card--gecko-mish {
-    display: none;
+    width: clamp(84px, 25vw, 112px);
+    top: calc(66vw + 4px);
+    right: 4px;
   }
 }

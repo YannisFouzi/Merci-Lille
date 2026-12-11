@@ -7,17 +7,32 @@
   background: #050506;
 }
 
-.photo-wall-background__picture,
 .photo-wall-background__image {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  background-image: var(--photo-wall-desktop);
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  user-select: none;
 }
 
-.photo-wall-background__image {
-  object-fit: cover;
-  object-position: center top;
-  user-select: none;
+// The tablet/mobile composites have an empty wedge on the right (rotated grid):
+// slightly oversize them and shift left so it falls outside the viewport.
+@media (max-width: 1279px) {
+  .photo-wall-background__image {
+    background-image: var(--photo-wall-tablet);
+    background-position: left top;
+    background-size: 107% auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .photo-wall-background__image {
+    background-image: var(--photo-wall-mobile);
+    background-position: 8% top;
+    background-size: 120% auto;
+  }
 }
 
 .photo-wall-background__scrim {
@@ -29,7 +44,7 @@
 }
 
 @media (prefers-reduced-data: reduce) {
-  .photo-wall-background__picture {
+  .photo-wall-background__image {
     display: none;
   }
 }

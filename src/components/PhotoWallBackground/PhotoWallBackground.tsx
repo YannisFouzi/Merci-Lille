@@ -14,20 +14,16 @@ const PhotoWallBackground: React.FC = () => {
     return null;
   }
 
+  // Background-image sized on width only: the wall never rescales when the page height changes.
+  const style = {
+    "--photo-wall-desktop": `url("${desktop.src}")`,
+    "--photo-wall-tablet": `url("${tablet.src}")`,
+    "--photo-wall-mobile": `url("${mobile.src}")`,
+  } as React.CSSProperties;
+
   return (
-    <div className="photo-wall-background" aria-hidden="true">
-      <picture className="photo-wall-background__picture">
-        <source media="(max-width: 767px)" srcSet={mobile.src} />
-        <source media="(max-width: 1279px)" srcSet={tablet.src} />
-        <img
-          className="photo-wall-background__image"
-          src={desktop.src}
-          alt=""
-          decoding="async"
-          draggable={false}
-          loading="eager"
-        />
-      </picture>
+    <div className="photo-wall-background" aria-hidden="true" style={style}>
+      <div className="photo-wall-background__image" />
       <div className="photo-wall-background__scrim" />
     </div>
   );
