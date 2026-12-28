@@ -14,7 +14,7 @@ let width = 0,
   unit = 0,
   floor = 0,
   ascent = 0;
-let elapsed = 3.65,
+let elapsed = 0.25,
   last = 0,
   frame = 0;
 
