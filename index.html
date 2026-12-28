@@ -38,11 +38,18 @@
     />
     <title>Merci Lille - Événements de musique électronique à Lille</title>
     <!-- Umami Analytics (self-hosted) -->
+    <script>
+      window.umamiBeforeSend = function (_type, payload) {
+        if (window.location.pathname.startsWith("/admin")) return false;
+        return payload;
+      };
+    </script>
     <script
       defer
       src="https://stats.mercilille.com/script.js"
       data-website-id="b5bb6467-1f80-491f-b3c2-2f419535cdb5"
       data-domains="mercilille.com,www.mercilille.com"
+      data-before-send="umamiBeforeSend"
     ></script>
     <!-- Google tag (gtag.js) -->
     <script

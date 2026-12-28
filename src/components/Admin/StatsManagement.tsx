@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 const UMAMI_WEBSITE_ID = "b5bb6467-1f80-491f-b3c2-2f419535cdb5";
 const UMAMI_WEBSITE_URL = `https://stats.mercilille.com/websites/${UMAMI_WEBSITE_ID}`;
-const UMAMI_RESET_URL = `${UMAMI_WEBSITE_URL}/edit`;
+const UMAMI_RESET_URL = `https://stats.mercilille.com/settings/websites/${UMAMI_WEBSITE_ID}`;
 const UMAMI_SHARE_URL = "https://stats.mercilille.com/share/8QdrtyNwHbw4GE1l";
 
 const StatsManagement: React.FC = () => {
@@ -36,13 +36,14 @@ const StatsManagement: React.FC = () => {
           <button
             type="button"
             onClick={toggleIgnoreSelf}
+            title="Bloque tes futures visites depuis ce navigateur uniquement (n'efface pas les visites déjà enregistrées)"
             className={`px-4 py-2 text-sm font-medium rounded border transition-colors ${
               ignoreSelf
                 ? "bg-green-900/40 hover:bg-green-900/60 text-green-200 border-green-700"
                 : "bg-gray-800 hover:bg-gray-700 text-white border-gray-700"
             }`}
           >
-            {ignoreSelf ? "Mes visites : ignorées" : "Ignorer mes visites"}
+            {ignoreSelf ? "Ce navigateur : ignoré" : "Ignorer ce navigateur"}
           </button>
           <a
             href={UMAMI_RESET_URL}
