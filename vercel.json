@@ -1,8 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/ITS-A-SIN", "destination": "/its-a-sin", "permanent": true },
+    { "source": "/([iI][tT][sS][aA][sS][iI][nN])", "destination": "/its-a-sin", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/its-a-sin", "destination": "/its-a-sin.html" },
+    { "source": "/([iI][tT][sS]-[aA]-[sS][iI][nN])", "destination": "/its-a-sin.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
