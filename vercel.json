@@ -1,5 +1,8 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/its-a-sin", "destination": "/its-a-sin.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

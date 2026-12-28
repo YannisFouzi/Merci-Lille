@@ -25,6 +25,7 @@ const FullGallery = lazy(() => import("../components/Gallery/FullGallery"));
 const AdminLayout = lazy(() => import("../components/Admin/AdminLayout"));
 const EventsManagement = lazy(() => import("../components/Admin/EventsManagement"));
 const GalleryManagement = lazy(() => import("../components/Admin/GalleryManagement"));
+const StatsManagement = lazy(() => import("../components/Admin/StatsManagement"));
 const LoginForm = lazy(() => import("../components/Admin/LoginForm"));
 const PrivateRoute = lazy(() => import("../components/Admin/PrivateRoute"));
 
@@ -219,6 +220,7 @@ const App: React.FC = () => {
                   <Route index element={<Navigate to="events" replace />} />
                   <Route path="events" element={<EventsManagement />} />
                   <Route path="gallery" element={<GalleryManagement />} />
+                  <Route path="stats" element={<StatsManagement />} />
                 </Route>
               </Routes>
             </Suspense>

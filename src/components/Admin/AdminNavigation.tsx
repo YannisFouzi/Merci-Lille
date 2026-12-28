@@ -1,4 +1,4 @@
-import { CalendarIcon, HomeIcon, PhotoIcon } from "@heroicons/react/24/outline";
+import { CalendarIcon, ChartBarIcon, HomeIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
@@ -18,6 +18,11 @@ const AdminNavigation: React.FC = () => {
       name: "Galerie",
       path: "/admin/gallery",
       icon: PhotoIcon,
+    },
+    {
+      name: "Statistiques",
+      path: "/admin/stats",
+      icon: ChartBarIcon,
     },
   ];
 

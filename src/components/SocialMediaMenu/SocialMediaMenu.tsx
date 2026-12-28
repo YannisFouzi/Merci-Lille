@@ -33,6 +33,7 @@ const SocialMediaMenu: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visitez notre page Instagram"
+              data-umami-event="click-instagram"
             >
               <InstagramLogo />
               <span> - Instagram</span>

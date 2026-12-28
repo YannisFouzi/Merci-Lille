@@ -40,6 +40,7 @@ const EmailForm: React.FC = () => {
       const response = await fetch("/api/send-email", requestConfig);
 
       if (response.ok) {
+        window.umami?.track("submit-contact-form");
         setConfirmationMessage("Email envoyé avec succès !");
         // Réinitialiser le formulaire
         reset();

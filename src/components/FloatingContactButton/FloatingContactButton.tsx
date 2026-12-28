@@ -56,6 +56,7 @@ const FloatingContactButton: React.FC<FloatingContactButtonProps> = ({
   return (
     <button
       onClick={handleClick}
+      data-umami-event="click-floating-contact"
       className={`
         fixed bottom-8 left-1/2 transform -translate-x-1/2 
         bg-red-600 hover:bg-red-700 text-white px-6 py-3 

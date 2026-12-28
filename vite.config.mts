@@ -29,6 +29,7 @@ export default defineConfig({
     sourcemap: false,
     // Optimisations du bundle
     rollupOptions: {
+      input: ["index.html", "its-a-sin.html"],
       output: {
         manualChunks: {
           // Séparer React et React DOM dans un chunk séparé

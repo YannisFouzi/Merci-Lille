@@ -26,6 +26,7 @@ const Aftermovies: React.FC = () => {
             href="https://www.youtube.com/@MerciLille/videos"
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="click-youtube-channel"
             className="inline-flex items-center gap-3 px-8 py-4 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-all duration-200 transform hover:scale-105 shadow-lg"
           >
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
