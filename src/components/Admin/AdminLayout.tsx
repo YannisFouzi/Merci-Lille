@@ -29,6 +29,9 @@ const AdminLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => 
             <Link to="/admin/gallery" className="text-white hover:text-gray-300">
               Galerie
             </Link>
+            <Link to="/admin/stats" className="text-white hover:text-gray-300">
+              Statistiques
+            </Link>
             <a
               href="https://mercilille.com"
               target="_blank"
